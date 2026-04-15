@@ -34,31 +34,31 @@
           </div>
         </article>
 
-        <article class="project-card row-reverse">
-          <div class="card-glow-border"></div>
-          <div class="project-content-row">
-            <div class="project-text-column">
-              <div class="text-box">
-                <p class="project-description">
-                  Sebuah Website penjualan berbagai macam produk makanan hewan, aksesoris hewan, dan mainan hewan peliharaan, lengkap dengan sistem inventaris dan keranjang belanja.
-                </p>
-                <button class="btn btn-tag">Lihat</button>
-              </div>
-            </div>
+       <article class="project-card">
+  <div class="card-glow-border"></div>
+  <div class="project-content-row">
+    
+    <div class="project-image-column">
+      <img src="../assets/petshop.png" alt="Pet Shop Website Mockup" class="mockup-image">
+    </div>
 
-            <div class="project-image-column">
-              <img src="../assets/petshop.png" alt="Pet Shop Website Mockup" class="mockup-image">
-            </div>
-          </div>
-        </article>
+    <div class="project-text-column">
+      <div class="text-box">
+        <p class="project-description">
+          Sebuah Website penjualan berbagai macam produk makanan hewan, aksesoris hewan, dan mainan hewan peliharaan, lengkap dengan sistem inventaris dan keranjang belanja.
+        </p>
+        <button class="btn btn-tag">Lihat</button>
+      </div>
+    </div>
 
+  </div>
+</article>
       </div>
     </main>
   </div>
 </template>
 
 <style scoped>
-/* Impor Font: Inter (Modern) & Fira Code (Coding Vibe) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&family=Fira+Code:wght@700&display=swap');
 
 .project-container {
@@ -74,7 +74,7 @@
   padding-bottom: 50px;
 }
 
-/* --- Navbar (Sama dengan CV) --- */
+
 .navbar {
   padding: 20px 60px;
   background: rgba(10, 15, 25, 0.7);
@@ -105,9 +105,9 @@
 }
 .btn-kembali:hover { background: rgba(255, 102, 0, 0.2); transform: translateX(-5px); box-shadow: 0 0 15px rgba(255, 102, 0, 0.4); }
 
-/* --- Content Layout --- */
+
 .project-main-section {
-  max-width: 1300px; /* Diperlebar agar mockup terlihat jelas */
+  max-width: 1300px; 
   width: 90%;
   margin: 50px auto;
   flex-grow: 1;
@@ -130,14 +130,14 @@
   box-shadow: 0 0 10px #ff6600;
 }
 
-/* --- Project List Grid --- */
+
 .project-list-grid {
   display: grid;
-  grid-template-columns: 1fr; /* Satu kolom utama */
-  gap: 60px; /* Jarak antar project */
+  grid-template-columns: 1fr;
+  gap: 60px; 
 }
 
-/* --- Project Card --- */
+
 .project-card {
   position: relative;
   background: rgba(255, 255, 255, 0.03);
@@ -156,16 +156,16 @@
   pointer-events: none;
 }
 
-/* Flex Row untuk Gambar & Teks */
+
 .project-content-row {
   display: flex;
   align-items: center;
   gap: 40px;
 }
 
-/* --- Kolom Gambar --- */
+
 .project-image-column {
-  flex: 2; /* Kolom gambar lebih lebar */
+  flex: 2; 
   display: flex;
   justify-content: center;
 }
@@ -180,15 +180,15 @@
 
 .mockup-image:hover { transform: scale(1.03) translateY(-5px); }
 
-/* --- Kolom Deskripsi --- */
+
 .project-text-column {
-  flex: 1; /* Kolom teks lebih ramping */
+  flex: 1; 
   display: flex;
   justify-content: center;
 }
 
 .text-box {
-  background: rgba(255, 102, 0, 0.05); /* Sedikit nuansa oranye di box teks */
+  background: rgba(255, 102, 0, 0.05); 
   border-radius: 15px;
   padding: 25px;
   border: 1px solid rgba(255, 102, 0, 0.2);
@@ -205,7 +205,7 @@
   margin: 0;
 }
 
-/* --- Tombol Tag (View Live/Case Study) --- */
+
 .btn-tag {
   font-family: 'Fira Code', monospace;
   color: #ff6600;
@@ -216,16 +216,14 @@
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 0.8rem;
-  align-self: flex-start; /* Tombol rata kiri */
+  align-self: flex-start; 
 }
 .btn-tag:hover { background: #ff6600; color: #0a0f19; box-shadow: 0 0 10px #ff6600; }
 
-/* --- Layout Zig-Zag (Reverse) --- */
-.project-card.row-reverse .project-content-row {
-  flex-direction: row-reverse;
-}
 
-/* --- Responsive Layout --- */
+
+
+
 @media (max-width: 900px) {
   .project-content-row { flex-direction: column; gap: 30px; }
   .navbar { padding: 20px; }
