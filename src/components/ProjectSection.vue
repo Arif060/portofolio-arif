@@ -57,38 +57,38 @@
 <script setup>
 import { ref } from 'vue'
 
-// Data Project Portofolio
+// Data Project Portofolio (Pastikan file ada di folder /public)
 const projects = [
   {
     id: 1,
     title: 'KLASIFIKASI UKT MAHASISWA',
     shortDesc: 'Sistem Prediksi Golongan UKT Berbasis app',
-    fullDesc: 'Aplikasi cerdas yang dirancang untuk membantu transparansi penentuan Uang Kuliah Tunggal (UKT). Menggunakan pendekatan klasifikasi data untuk menganalisis variabel ekonomi seperti penghasilan kotor orang tua, nilai aset, luas bangunan tempat tinggal, hingga jumlah tanggungan keluarga.',
-    image: '/src/assets/ukt.jpeg', 
+    fullDesc: 'Aplikasi cerdas yang dirancang untuk membantu transparansi penentuan Uang Kuliah Tunggal (UKT). Menggunakan pendekatan klasifikasi data untuk menganalisis variabel ekonomi.',
+    image: '/ukt.jpeg', 
     tech: ['Python', 'Scikit-Learn', 'Flask', 'Vue.js', 'Tailwind CSS']
   },
   {
     id: 2,
     title: 'ARIF GAMES',
     shortDesc: 'Platform E-commerce Top Up Game',
-    fullDesc: 'Website katalog dan layanan top-up game online yang responsif. Memungkinkan pengguna untuk melihat daftar harga UC, Diamond, dan Voucher game secara real-time. Fokus utama project ini adalah pada user experience (UX) yang modern.',
-    image: '/src/assets/arifgames.webp',
+    fullDesc: 'Website katalog dan layanan top-up game online yang responsif. Memungkinkan pengguna untuk melihat daftar harga UC, Diamond, dan Voucher game secara real-time.',
+    image: '/arifgames.webp',
     tech: ['Vue.js', 'Vite', 'JavaScript', 'GitHub', 'CSS Grid']
   },
   {
     id: 3,
     title: 'PET SHOP WEB',
     shortDesc: 'E-commerce Produk & Layanan Hewan',
-    fullDesc: 'Sebuah website manajemen penjualan untuk toko hewan peliharaan. Fitur utama mencakup katalog produk makanan, obat-obatan, dan aksesoris hewan, serta manajemen database untuk pengelolaan inventaris secara efisien.',
-    image: '/src/assets/petshop.png',
+    fullDesc: 'Sebuah website manajemen penjualan untuk toko hewan peliharaan. Fitur utama mencakup katalog produk makanan, obat-obatan, dan aksesoris hewan.',
+    image: '/petshop.png',
     tech: ['HTML5', 'CSS3', 'JavaScript', 'MySQL']
   },
   {
     id: 4,
     title: 'PEMETAAN WILAYAH SUNGAI PINANG',
     shortDesc: 'Sistem Informasi Geografis Kecamatan Sungai Pinang',
-    fullDesc: 'Project pemetaan komprehensif yang mencakup batas wilayah kecamatan, lokasi ruang terbuka hijau (RTH), tempat ibadah, serta sebaran posyandu. Project ini juga memetakan titik evakuasi banjir strategis untuk mitigasi bencana di wilayah Sungai Pinang.',
-    image: '/src/assets/peta.webp', 
+    fullDesc: 'Project pemetaan komprehensif yang mencakup batas wilayah kecamatan, lokasi ruang terbuka hijau (RTH), tempat ibadah, serta sebaran posyandu.',
+    image: '/peta.webp', 
     tech: ['QGIS', 'ArcGIS', 'Google Maps API']
   }
 ]
@@ -100,12 +100,12 @@ const selectedProject = ref(null)
 const openModal = (project) => {
   selectedProject.value = project
   isModalOpen.value = true
-  document.body.style.overflow = 'hidden' // Matikan scroll background
+  document.body.style.overflow = 'hidden'
 }
 
 const closeModal = () => {
   isModalOpen.value = false
-  document.body.style.overflow = 'auto' // Aktifkan kembali scroll
+  document.body.style.overflow = 'auto'
 }
 </script>
 
@@ -149,23 +149,27 @@ const closeModal = () => {
 .card-info h3 { color: #ff6600; margin-bottom: 10px; font-size: 1.2rem; }
 .card-info p { color: #94a3b8; font-size: 0.85rem; }
 
-/* --- MODAL (POP-UP) TERBARU --- */
+/* --- MODAL (POP-UP) DENGAN BLUR --- */
 .modal-overlay {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(8px);
+  /* Background transparan agar blur di belakang terlihat */
+  background: rgba(0, 0, 0, 0.5); 
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 20px;
 }
 
 .modal-content {
   background: #0d1117;
   width: 100%;
-  max-width: 500px; /* RAMPING KE TENGAH */
+  max-width: 500px;
   max-height: 85vh;
   border-radius: 20px;
   border: 1px solid rgba(255, 102, 0, 0.5);
   position: relative;
   padding: 25px;
-  overflow-y: auto; /* Aktifkan scroll internal jika konten panjang */
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
 .close-btn {
@@ -175,7 +179,7 @@ const closeModal = () => {
 
 .modal-img-small {
   width: 100%;
-  max-height: 200px; /* TINGGI GAMBAR DIBATASI AGAR TEKS NAIK */
+  max-height: 200px;
   object-fit: cover;
   border-radius: 12px;
   margin-bottom: 20px;
@@ -197,21 +201,14 @@ const closeModal = () => {
   border-radius: 6px;
   font-size: 0.7rem;
   border: 1px solid rgba(255, 102, 0, 0.2);
-  font-family: 'Fira Code', monospace;
 }
-
-/* Scrollbar Internal Modal */
-.modal-content::-webkit-scrollbar { width: 5px; }
-.modal-content::-webkit-scrollbar-thumb { background: #ff6600; border-radius: 10px; }
 
 /* Transisi */
 .fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
-/* Responsive Mobile */
 @media (max-width: 600px) {
   .modal-content { padding: 20px; }
-  .modal-title { font-size: 1.2rem; }
   .project-grid { grid-template-columns: 1fr; }
 }
 </style>
